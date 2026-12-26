@@ -1,138 +1,99 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Watch on FileStar</title>
-  <style>
-    :root { --bg:#090A0D; --card:#12141B; --border:#FFFFFF1C; --text:#F4F5F8; --muted:#9AA2B4; --accent:#4D8EFF; --gold:#E2B86B; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: radial-gradient(circle at top, #161C2C, var(--bg) 55%); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
-    .card { width: 100%; max-width: 440px; background: var(--card); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,.55); }
-    .thumb-wrap { position: relative; aspect-ratio: 16/9; background: #0E1015; display: flex; align-items: center; justify-content: center; }
-    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .badge { position: absolute; bottom: 10px; right: 10px; background: rgba(9,10,13,.82); color: #fff; font-size: 12px; padding: 4px 8px; border-radius: 8px; }
-    .body { padding: 22px; }
-    .brand { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--gold); font-weight: 700; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
-    h1 { font-size: 21px; line-height: 1.3; margin-bottom: 8px; }
-    p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 18px; }
-    .btn { display: block; width: 100%; text-align: center; text-decoration: none; font-weight: 600; padding: 13px 16px; border-radius: 14px; margin-bottom: 10px; font-size: 15px; }
-    .btn-primary { background: var(--accent); color: #061124; }
-    .btn-secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; margin-bottom: 0; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>FileStar — Watch Video</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;background: radial-gradient(circle at top,#1a243d55,#090A0D 60%);color:#F4F5F8;font-family:system-ui, -apple-system, Segoe UI, Roboto, sans-serif}
+  .hdr{margin-bottom:14px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:#E2B86B;letter-spacing:.04em}
+  .hdr img{width:28px;height:28px;border-radius:8px;object-fit:cover}
+  .card{width:100%;max-width:440px;background:#12141B;border:1px solid rgba(128,136,160,.22);border-radius:22px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .thumb{position:relative;aspect-ratio:16/9;background:#0e1015;display:flex;align-items:center;justify-content:center}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:none}
+  .dur{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;padding:3px 8px;border-radius:7px;display:none}
+  .body{padding:22px}
+  h1{font-size:21px;line-height:1.3;margin-bottom:8px}
+  p{color:#9AA2B4;font-size:14px;line-height:1.5;margin-bottom:16px}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;font-weight:600;padding:13px 16px;border-radius:13px;margin-bottom:10px;font-size:14.5px;border:0;cursor:pointer}
+  .btn-p{background:#4D8EFF;color:#061124}
+  .btn-s{background:transparent;color:#F4F5F8;border:1px solid rgba(128,136,160,.3)}
+  .row{display:flex;gap:8px}
+  .row .btn{flex:1;margin-bottom:0;font-size:13px;padding:10px}
+  .ftr{margin-top:16px;font-size:12px;color:#9AA2B4;text-align:center}
+</style>
 </head>
 <body>
+  <div class="hdr"><span>FileStar HD Player</span></div>
   <main class="card">
-    <div class="thumb-wrap">
-      <img id="thumb" alt="Video preview" style="display:none" />
-      <span id="placeholder" style="color:#6B7285;font-size:14px">FileStar Video Preview</span>
-      <span class="badge" id="duration" style="display:none"></span>
-    </div>
+    <div class="thumb"><img id="thumb" alt="Thumbnail" /><span id="ph" style="color:#9AA2B4;font-size:13px">FileStar Preview</span><span id="dur" class="dur"></span></div>
     <div class="body">
-      <div class="brand">FileStar HD Player</div>
-      <h1 id="title">Loading shared video…</h1>
-      <p id="message">Open this link in the FileStar Android app for smooth native playback with subtitles, gestures, and resume.</p>
-      <a id="openAppBtn" class="btn btn-primary" href="#">Open in FileStar App</a>
-      <a id="downloadBtn" class="btn btn-secondary" href="#" style="display:none">Download FileStar APK</a>
-      <p class="note" id="note">Already installed? Tap "Open in FileStar App" to jump straight to the video.</p>
+      <h1 id="title">Loading video…</h1>
+      <p id="desc">Preparing your shared FileStar stream.</p>
+      <a id="openBtn" class="btn btn-p" href="#">Open in FileStar App</a>
+      <a id="dlBtn" class="btn btn-s" href="" style="display:none">Download FileStar APK</a>
+      <div class="row">
+        <button id="copyBtn" class="btn btn-s" type="button">Copy Link</button>
+        <button id="shareBtn" class="btn btn-s" type="button">Share</button>
+      </div>
     </div>
   </main>
-  <script>
-    // Configure your public Supabase URL and anon key (NEVER service_role).
-    const SUPABASE_URL = window.FILESTAR_SUPABASE_URL || '';
-    const SUPABASE_ANON_KEY = window.FILESTAR_SUPABASE_ANON_KEY || '';
-
-    function safeUrl(u) {
-      if (!u) return '';
-      try {
-        const parsed = new URL(u, window.location.origin);
-        return (parsed.protocol === 'https:' || parsed.protocol === 'http:') ? parsed.href : '';
-      } catch { return ''; }
-    }
-
-    function fmtDuration(sec) {
-      sec = Number(sec || 0);
-      if (sec <= 0) return '';
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = Math.floor(sec % 60);
-      return h > 0 ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}` : `${m}:${String(s).padStart(2,'0')}`;
-    }
-
-    async function init() {
-      const pathParts = window.location.pathname.split('/').filter(Boolean);
-      const searchParams = new URLSearchParams(window.location.search);
-      const urlSlug = searchParams.get('v') || searchParams.get('slug');
-      const vIdx = pathParts.indexOf('v');
-      const slug = urlSlug || (vIdx >= 0 ? pathParts[vIdx + 1] : '');
-      const openBtn = document.getElementById('openAppBtn');
-      const downloadBtn = document.getElementById('downloadBtn');
-
-      if (!slug || !/^[A-Za-z0-9_-]{3,64}$/.test(slug)) {
-        document.getElementById('title').textContent = 'Invalid video link';
-        document.getElementById('message').textContent = 'This share link appears to be incomplete or expired.';
-        openBtn.style.display = 'none';
+  <footer class="ftr">Fast local &amp; online video player for Android</footer>
+<script>
+(function(){
+  const SB_URL = "https://vihkvhqwmzgkoypmdhha.supabase.co/";
+  const SB_KEY = "sb_publishable_rxAi1HP3gcH-LoVGu_Xdmw_gaVuBCaB";
+  const APK_FALLBACK = "";
+  const safe = u => { try { const p = new URL(u); return (p.protocol==='https:'||p.protocol==='http:') ? p.href : ''; } catch { return ''; } };
+  const fmt = s => { s=Number(s||0); if(!s) return ''; const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),r=Math.floor(s%60); return h>0?h+':'+String(m).padStart(2,'0')+':'+String(r).padStart(2,'0'):m+':'+String(r).padStart(2,'0'); };
+  const params = new URLSearchParams(location.search);
+  const parts = location.pathname.split('/').filter(Boolean);
+  const vIdx = parts.indexOf('v');
+  const slug = params.get('v') || (vIdx >= 0 ? parts[vIdx+1] : '') || '';
+  const $id = i => document.getElementById(i);
+  $id('copyBtn').onclick = () => navigator.clipboard && navigator.clipboard.writeText(location.href).then(() => { $id('copyBtn').textContent='Copied!'; setTimeout(()=>$id('copyBtn').textContent='Copy Link',1800); });
+  $id('shareBtn').onclick = () => navigator.share ? navigator.share({ title: $id('title').textContent, url: location.href }) : $id('copyBtn').click();
+  if(!slug || !/^[A-Za-z0-9_-]{3,64}$/.test(slug)){
+    $id('title').textContent = 'Ready to share videos';
+    $id('desc').textContent = 'Open a valid ?v=slug or /v/slug link to preview and launch a video in FileStar.';
+    $id('openBtn').style.display = 'none';
+    return;
+  }
+  $id('openBtn').href = 'filestar://v/' + encodeURIComponent(slug);
+  if(!SB_URL || !SB_KEY){
+    $id('title').textContent = 'Shared FileStar Video';
+    $id('desc').textContent = 'Connect your Supabase URL and public anon key to load live video metadata.';
+    return;
+  }
+  const headers = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
+  fetch(SB_URL.replace(/\/$/,'') + '/rest/v1/share_links?select=slug,is_active,expires_at,custom_message,apk_download_url,videos(title,description,thumbnail_url,duration_seconds,status)&slug=eq.' + encodeURIComponent(slug) + '&limit=1', { headers })
+    .then(r => r.json())
+    .then(rows => {
+      const l = rows && rows[0];
+      if(!l || !l.is_active || (l.expires_at && Date.parse(l.expires_at) < Date.now()) || !l.videos || l.videos.status !== 'published'){
+        $id('title').textContent = 'Link expired or unavailable';
+        $id('desc').textContent = 'This share link has been disabled, expired, or removed.';
+        $id('openBtn').style.display = 'none';
         return;
       }
-
-      openBtn.href = `filestar://v/${encodeURIComponent(slug)}`;
-
-      if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
-        document.getElementById('title').textContent = 'Shared FileStar Video';
-        document.getElementById('note').textContent = 'Set SUPABASE_URL and SUPABASE_ANON_KEY on this landing page to load live metadata.';
-        return;
-      }
-
-      const headers = { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` };
-      try {
-        const res = await fetch(`${SUPABASE_URL.replace(/\/$/,'')}/rest/v1/share_links?select=slug,is_active,expires_at,custom_message,apk_download_url,videos(title,description,thumbnail_url,duration_seconds,status)&slug=eq.${encodeURIComponent(slug)}&limit=1`, { headers });
-        const rows = await res.json();
-        const link = rows && rows[0];
-        if (!link || !link.is_active || (link.expires_at && Date.parse(link.expires_at) < Date.now()) || !link.videos || link.videos.status !== 'published') {
-          document.getElementById('title').textContent = 'Link unavailable or expired';
-          document.getElementById('message').textContent = 'Ask the sender for a fresh FileStar share link.';
-          openBtn.style.display = 'none';
-          return;
-        }
-        const v = link.videos;
-        document.title = `${v.title} — FileStar`;
-        document.getElementById('title').textContent = v.title;
-        document.getElementById('message').textContent = link.custom_message || v.description || 'Watch smoothly in FileStar HD Player.';
-        const thumbUrl = safeUrl(v.thumbnail_url);
-        if (thumbUrl) {
-          const img = document.getElementById('thumb');
-          img.src = thumbUrl;
-          img.style.display = 'block';
-          document.getElementById('placeholder').style.display = 'none';
-        }
-        const dur = fmtDuration(v.duration_seconds);
-        if (dur) {
-          const b = document.getElementById('duration');
-          b.textContent = dur;
-          b.style.display = 'block';
-        }
-        let apkUrl = safeUrl(link.apk_download_url);
-        if (!apkUrl) {
-          const cfgRes = await fetch(`${SUPABASE_URL.replace(/\/$/,'')}/rest/v1/app_config?select=apk_download_url&limit=1`, { headers });
-          const cfgRows = await cfgRes.json();
-          apkUrl = safeUrl(cfgRows && cfgRows[0] && cfgRows[0].apk_download_url);
-        }
-        if (apkUrl) {
-          downloadBtn.href = apkUrl;
-          downloadBtn.style.display = 'block';
-        }
-        fetch(`${SUPABASE_URL.replace(/\/$/,'')}/rest/v1/rpc/record_share_event`, {
-          method: 'POST',
-          headers: { ...headers, 'Content-Type': 'application/json' },
-          body: JSON.stringify({ p_slug: slug, p_event: 'open' }),
-        }).catch(() => {});
-      } catch {
-        document.getElementById('title').textContent = 'Unable to load preview';
-        document.getElementById('message').textContent = 'Tap below to open this link directly in FileStar.';
-      }
-    }
-    init();
-  </script>
+      const v = l.videos;
+      document.title = v.title + ' — FileStar';
+      $id('title').textContent = v.title;
+      $id('desc').textContent = l.custom_message || v.description || 'Tap below to watch in FileStar.';
+      const th = safe(v.thumbnail_url);
+      if(th){ $id('thumb').src = th; $id('thumb').style.display = 'block'; $id('ph').style.display = 'none'; }
+      const d = fmt(v.duration_seconds);
+      if(d){ $id('dur').textContent = d; $id('dur').style.display = 'block'; }
+      const apk = safe(l.apk_download_url) || APK_FALLBACK;
+      if(apk){ $id('dlBtn').href = apk; $id('dlBtn').style.display = 'block'; }
+      fetch(SB_URL.replace(/\/$/,'') + '/rest/v1/rpc/record_share_event', { method:'POST', headers: Object.assign({'Content-Type':'application/json'}, headers), body: JSON.stringify({ p_slug: slug, p_event: 'open' }) }).catch(()=>{});
+    })
+    .catch(() => {
+      $id('title').textContent = 'Network error';
+      $id('desc').textContent = 'Could not load video details right now. You can still try opening it in FileStar.';
+    });
+})();
+</script>
 </body>
 </html>
