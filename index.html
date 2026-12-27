@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Shared with you | FileNext</title>
-  <meta name="description" content="1 TB of free cloud storage. Upload files of any size, preview them in your browser, and share anything with one link." />
+  <title>FileStar — Watch Video</title>
+  <meta name="description" content="Watch and share HD videos instantly in FileStar. Fast local & online video player for Android." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='80' y1='94' x2='432' y2='416' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0%25' stop-color='%23FFC665'/%3E%3Cstop offset='40%25' stop-color='%23FF652F'/%3E%3Cstop offset='100%25' stop-color='%23B01147'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M110 182C110 130 151 94 202 94c34 0 63 18 78 44 8 13 21 18 36 18h52c38 0 64 28 64 66v116c0 46-36 78-82 78H162c-46 0-82-32-82-78V232c0-27 14-44 30-50Z' fill='url(%23g)'/%3E%3Cpath d='M219 243c0-14 15.4-22.5 27.3-15.2l83.5 51.3c11.3 7 11.3 23.4 0 30.4l-83.5 51.3c-11.9 7.3-27.3-1.2-27.3-15.2Z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -59,6 +60,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     .fn-app {
       display: flex;
       min-height: 100dvh;
@@ -101,8 +106,8 @@
     }
 
     .fn-brand svg {
-      height: 28px;
-      width: auto;
+      height: 30px;
+      width: 30px;
       flex-shrink: 0;
     }
 
@@ -130,19 +135,6 @@
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-
-    .fn-login-btn {
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      transition: color 150ms ease;
-    }
-
-    .fn-login-btn:hover {
-      color: var(--text);
     }
 
     /* Primary orange gradient button */
@@ -245,6 +237,18 @@
       filter: blur(60px);
     }
 
+    .fn-ambient-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.25);
+      opacity: 0.18;
+      filter: blur(90px);
+      display: none;
+    }
+
     .fn-ambient-fade {
       position: absolute;
       inset: 0;
@@ -289,7 +293,6 @@
       display: block;
     }
 
-    /* SFW ambient cinematic preview frame */
     .fn-thumb-blur {
       position: absolute;
       inset: -10%;
@@ -304,6 +307,28 @@
       opacity: 0.9;
     }
 
+    .fn-thumb-blur-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.1);
+      opacity: 0.5;
+      filter: blur(28px);
+      display: none;
+    }
+
+    .fn-thumb-main-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 500ms ease;
+      display: none;
+    }
+
     .fn-thumb-frame {
       position: absolute;
       inset: 0;
@@ -313,7 +338,8 @@
       transition: transform 500ms ease;
     }
 
-    .fn-player-btn:hover .fn-thumb-frame {
+    .fn-player-btn:hover .fn-thumb-frame,
+    .fn-player-btn:hover .fn-thumb-main-img {
       transform: scale(1.015);
     }
 
@@ -399,7 +425,8 @@
 
     .fn-badge-size {
       font-weight: 500;
-      color: rgba(255, 255, 255, 0.85);
+      font-variant-numeric: tabular-nums;
+      color: rgba(255, 255, 255, 0.88);
     }
 
     /* Center Play Overlay */
@@ -462,6 +489,8 @@
     }
 
     .fn-tap-pill {
+      position: relative;
+      flex-shrink: 0;
       border-radius: 999px;
       background: rgba(0, 0, 0, 0.55);
       padding: 5px 12px;
@@ -583,6 +612,14 @@
       color: var(--text);
     }
 
+    .fn-desc {
+      margin-top: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
     .fn-actions-row {
       margin: 12px -12px 0;
       display: flex;
@@ -638,14 +675,13 @@
       align-items: center;
       justify-content: center;
       border-radius: 16px;
-      background: linear-gradient(to bottom right, #ff8a3d, #c23a00);
+      background: linear-gradient(145deg, #ff9a3d, #e0294b);
       box-shadow: 0 8px 20px -6px rgba(255, 87, 8, 0.6);
     }
 
     .fn-app-squircle svg {
-      height: 24px;
-      width: auto;
-      filter: brightness(0) invert(1);
+      width: 28px;
+      height: 28px;
     }
 
     .fn-app-card-title {
@@ -955,25 +991,6 @@
       color: var(--accent);
     }
 
-    .fn-qr-layout {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .fn-qr-box {
-      flex-shrink: 0;
-      border-radius: 16px;
-      background: #ffffff;
-      padding: 12px;
-      width: 176px;
-      height: 176px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
     /* Form Controls */
     .fn-field {
       margin-top: 14px;
@@ -1100,11 +1117,6 @@
       .fn-tap-pill {
         font-size: 14px;
       }
-
-      .fn-qr-layout {
-        flex-direction: row;
-        align-items: flex-start;
-      }
     }
 
     @media (min-width: 768px) {
@@ -1120,15 +1132,12 @@
       }
 
       .fn-brand svg {
-        height: 32px;
+        height: 34px;
+        width: 34px;
       }
 
       .fn-header-actions {
         gap: 10px;
-      }
-
-      .fn-login-btn {
-        font-size: 14px;
       }
 
       .btn-open-app {
@@ -1237,41 +1246,45 @@
 </head>
 <body>
   <div class="fn-app">
-    <!-- Sticky Header -->
+    <!-- Sticky Header (no Login button) -->
     <header class="fn-header">
       <div class="fn-header-inner">
-        <a class="fn-brand" href="#top" aria-label="FileNext home">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" fill="none" role="img" aria-label="FileNext logo">
+        <a class="fn-brand" href="#top" aria-label="FileStar home">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-label="FileStar logo">
             <defs>
-              <linearGradient id="fn-back" x1="25" y1="18" x2="99" y2="99" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#F87524" />
-                <stop offset="1" stop-color="#C63D0A" />
+              <linearGradient id="fs-back" x1="88" y1="88" x2="424" y2="416" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFAE42" />
+                <stop offset="48%" stop-color="#FF4C29" />
+                <stop offset="100%" stop-color="#BA144B" />
               </linearGradient>
-              <linearGradient id="fn-front" x1="40" y1="45" x2="85" y2="101" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FF9C46" />
-                <stop offset=".48" stop-color="#FF751F" />
-                <stop offset="1" stop-color="#F2550B" />
+              <linearGradient id="fs-front" x1="92" y1="168" x2="422" y2="418" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFC665" />
+                <stop offset="30%" stop-color="#FF652F" />
+                <stop offset="74%" stop-color="#F1294B" />
+                <stop offset="100%" stop-color="#B01147" />
               </linearGradient>
-              <linearGradient id="fn-paper" x1="65" y1="31" x2="65" y2="66" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FFF" />
-                <stop offset="1" stop-color="#FFF4E9" />
+              <linearGradient id="fs-layer" x1="215" y1="132" x2="215" y2="216" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#FFE0CC" />
               </linearGradient>
-              <linearGradient id="fn-rim" x1="64" y1="45" x2="64" y2="99" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#FFF" stop-opacity=".55" />
-                <stop offset=".45" stop-color="#FFF" stop-opacity="0" />
-                <stop offset="1" stop-color="#AF3500" stop-opacity=".18" />
+              <linearGradient id="fs-rim" x1="256" y1="168" x2="256" y2="414" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72" />
+                <stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.18" />
+                <stop offset="70%" stop-color="#FFFFFF" stop-opacity="0" />
+                <stop offset="100%" stop-color="#52001B" stop-opacity="0.22" />
+              </linearGradient>
+              <linearGradient id="fs-play" x1="218" y1="226" x2="334" y2="352" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="100%" stop-color="#FFF0E6" />
               </linearGradient>
             </defs>
-            <path d="M16 30a11 11 0 0 1 11-11h20a9 9 0 0 1 6.9 3.2l4.7 5.6a6 6 0 0 0 4.6 2.2H101a11 11 0 0 1 11 11v46a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12V30Z" fill="url(#fn-back)" />
-            <rect x="29" y="30" width="58" height="49" rx="5" transform="rotate(-7 58 54.5)" fill="#FFCFAB" />
-            <rect x="39" y="33" width="58" height="48" rx="5" transform="rotate(5 68 57)" fill="#B63B0D" opacity=".12" />
-            <rect x="38" y="31" width="58" height="48" rx="5" transform="rotate(5 67 55)" fill="url(#fn-paper)" />
-            <path d="M24 45h80a9 9 0 0 1 9 10l-3 32a12 12 0 0 1-12 11H30a12 12 0 0 1-12-11l-3-32a9 9 0 0 1 9-10Z" fill="#A9370A" opacity=".18" />
-            <path d="M22 47h84a9 9 0 0 1 9 10l-3 31a12 12 0 0 1-12 11H28a12 12 0 0 1-12-11l-3-31a9 9 0 0 1 9-10Z" fill="url(#fn-front)" />
-            <path d="M22 47.6h84a8.4 8.4 0 0 1 8.4 9.3l-3 31a11.4 11.4 0 0 1-11.4 10.5H28a11.4 11.4 0 0 1-11.4-10.5l-3-31a8.4 8.4 0 0 1 8.4-9.3Z" stroke="url(#fn-rim)" stroke-width="1.2" />
-            <path d="M68.8 56.5 50.3 75.8a1 1 0 0 0 .7 1.7h11l-4.2 14.2c-.3 1 1 1.6 1.7.9L78 73.3a1 1 0 0 0-.7-1.7h-11l4.2-14.2c.3-1-1-1.6-1.7-.9Z" fill="#FFF" transform="translate(0 -1)" />
+            <path d="M110 182C110 130 151 94 202 94C236 94 265 112 280 138C288 151 301 156 316 156H368C406 156 432 184 432 222V338C432 384 396 416 350 416H162C116 416 80 384 80 338V232C80 205 94 188 110 182Z" fill="url(#fs-back)" />
+            <path d="M126 196C126 158 156 132 194 132H224C254 132 278 153 283 182V212H126Z" fill="url(#fs-layer)" />
+            <path d="M80 232C80 202 104 180 134 180H246C262 180 274 174 287 169C300 164 314 166 328 166H378C408 166 432 190 432 220L420 342C416 385 381 416 338 416H174C131 416 96 385 92 342Z" fill="url(#fs-front)" />
+            <path d="M81.5 232C81.5 203 104.9 181.5 134 181.5H246C262.4 181.5 274.7 175.4 287.6 170.4C300.3 165.5 314.1 167.5 328 167.5H378C407.1 167.5 430.5 190.9 430.5 220L418.5 342C414.6 384.1 380.2 414.5 338 414.5H174C131.8 414.5 97.4 384.1 93.5 342Z" stroke="url(#fs-rim)" stroke-width="4" fill="none" />
+            <path d="M219 243C219 229 234.4 220.5 246.3 227.8L329.8 279.1C341.1 286.1 341.1 302.5 329.8 309.5L246.3 360.8C234.4 368.1 219 359.6 219 345.6Z" fill="url(#fs-play)" />
           </svg>
-          <span>FileNext</span>
+          <span>FileStar</span>
         </a>
 
         <span class="fn-secure-pill">
@@ -1283,7 +1296,6 @@
         </span>
 
         <div class="fn-header-actions">
-          <button type="button" class="fn-login-btn" id="openLoginBtn">Log in</button>
           <button type="button" class="btn-primary btn-open-app" data-intent="open">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
@@ -1298,18 +1310,21 @@
     <!-- Main Content -->
     <main class="fn-main" id="top">
       <div class="fn-ambient" aria-hidden="true">
-        <div class="fn-ambient-bg"></div>
+        <div class="fn-ambient-bg" id="ambientFallback"></div>
+        <img class="fn-ambient-img" id="ambientImg" alt="" />
         <div class="fn-ambient-fade"></div>
       </div>
 
       <div class="fn-layout">
         <!-- Left Column: Video + Meta -->
         <div class="fn-primary-col">
-          <button type="button" class="fn-player-btn" id="playerStage" data-intent="open" aria-label="Tap to play in the FileNext app">
-            <div class="fn-thumb-blur" aria-hidden="true"></div>
-            <div class="fn-thumb-frame" aria-hidden="true">
+          <button type="button" class="fn-player-btn" id="playerStage" data-intent="open" aria-label="Tap to play in the FileStar app">
+            <div class="fn-thumb-blur" id="thumbBlurFallback" aria-hidden="true"></div>
+            <img class="fn-thumb-blur-img" id="thumbBlurImg" alt="" aria-hidden="true" />
+            <div class="fn-thumb-frame" id="thumbPlaceholder" aria-hidden="true">
               <div class="fn-thumb-portrait"></div>
             </div>
+            <img class="fn-thumb-main-img" id="thumb" alt="Video thumbnail" />
             <div class="fn-player-vignette" aria-hidden="true"></div>
             <div class="fn-player-bottom-grad" aria-hidden="true"></div>
 
@@ -1317,7 +1332,7 @@
 
             <div class="fn-badges" id="playerBadges">
               <span class="fn-badge fn-badge-type" id="badgeType">MP4</span>
-              <span class="fn-badge fn-badge-size" id="badgeSize">645 MB</span>
+              <span class="fn-badge fn-badge-size" id="dur" hidden></span>
             </div>
 
             <div class="fn-play-overlay" id="playOverlay">
@@ -1327,7 +1342,7 @@
                   <path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" />
                 </svg>
               </span>
-              <span class="fn-tap-pill">Tap to play in the FileNext app</span>
+              <span class="fn-tap-pill" id="tapPill">Tap to play in the FileStar app</span>
             </div>
 
             <div class="fn-controls" id="fakeControls" aria-hidden="true">
@@ -1343,7 +1358,7 @@
                   <path d="M16 9a5 5 0 0 1 0 6" />
                   <path d="M19.364 18.364a9 9 0 0 0 0-12.728" />
                 </svg>
-                <span class="fn-time">0:00</span>
+                <span class="fn-time" id="controlTime">0:00</span>
                 <span class="fn-controls-right">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
@@ -1361,13 +1376,14 @@
           </button>
 
           <div class="fn-meta">
-            <h1 class="fn-title" id="fileTitle">[TG****03.mp4</h1>
+            <h1 class="fn-title" id="title">Loading video…</h1>
             <div class="fn-uploader-row">
-              <span class="fn-avatar">E</span>
+              <span class="fn-avatar">F</span>
               <span class="fn-uploader-text">
-                <span class="fn-uploader-name">El***e</span> · 1:56 PM · <span id="fileSizeText">645 MB</span>
+                <span class="fn-uploader-name">FileStar HD Player</span><span id="metaExtra"> · Fast local &amp; online video player</span>
               </span>
             </div>
+            <p class="fn-desc" id="desc">Preparing your shared FileStar stream.</p>
 
             <div class="fn-actions-row">
               <button type="button" class="btn-primary btn-watch-desktop" data-intent="open">
@@ -1377,7 +1393,7 @@
                 Watch now
               </button>
 
-              <button type="button" class="btn-pill" data-intent="download">
+              <button type="button" class="btn-pill" data-intent="download" id="downloadBtn">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M12 15V3" />
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1395,12 +1411,23 @@
                 Save
               </button>
 
-              <button type="button" class="btn-pill" id="copyLinkBtn">
+              <button type="button" class="btn-pill" id="copyBtn">
                 <svg id="copyIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
                   <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
                 </svg>
                 <span id="copyText">Copy link</span>
+              </button>
+
+              <button type="button" class="btn-pill" id="shareBtn">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3" />
+                  <circle cx="6" cy="12" r="3" />
+                  <circle cx="18" cy="19" r="3" />
+                  <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" />
+                  <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" />
+                </svg>
+                Share
               </button>
 
               <button type="button" class="btn-pill btn-pill-icon" id="reportBtn" aria-label="Report" title="Report">
@@ -1417,12 +1444,13 @@
           <section class="fn-app-card">
             <div class="fn-app-card-head">
               <span class="fn-app-squircle">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" fill="none" aria-hidden="true">
-                  <path d="M16 30a11 11 0 0 1 11-11h20a9 9 0 0 1 6.9 3.2l4.7 5.6a6 6 0 0 0 4.6 2.2H101a11 11 0 0 1 11 11v46a12 12 0 0 1-12 12H28a12 12 0 0 1-12-12V30Z" fill="#FFF" />
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+                  <path d="M110 182C110 130 151 94 202 94C236 94 265 112 280 138C288 151 301 156 316 156H368C406 156 432 184 432 222V338C432 384 396 416 350 416H162C116 416 80 384 80 338V232C80 205 94 188 110 182Z" fill="#FFFFFF" />
+                  <path d="M219 243C219 229 234.4 220.5 246.3 227.8L329.8 279.1C341.1 286.1 341.1 302.5 329.8 309.5L246.3 360.8C234.4 368.1 219 359.6 219 345.6Z" fill="#F1294B" />
                 </svg>
               </span>
               <div>
-                <h2 class="fn-app-card-title">Get the FileNext app</h2>
+                <h2 class="fn-app-card-title">Get the FileStar app</h2>
                 <p class="fn-app-card-sub">Free · plays almost any format</p>
               </div>
             </div>
@@ -1439,7 +1467,7 @@
                 </button>
               </li>
               <li>
-                <button type="button" class="fn-platform-link" data-platform="Android app on Google Play">
+                <button type="button" class="fn-platform-link" data-platform="Android" data-android-cta="true">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
                     <path d="M12 18h.01" />
@@ -1449,7 +1477,7 @@
                 </button>
               </li>
               <li>
-                <button type="button" class="fn-platform-link" data-platform="Mac app on the App Store">
+                <button type="button" class="fn-platform-link" data-platform="Mac app (Coming Soon)">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="20" height="14" x="2" y="3" rx="2" />
                     <line x1="8" x2="16" y1="21" y2="21" />
@@ -1485,7 +1513,7 @@
           <path d="M22 4h-4" />
           <circle cx="4" cy="20" r="2" />
         </svg>
-        <button type="button" class="fn-promo-text" id="promoJoinBtn">Join FileNext free — 1 TB storage and keep this file forever</button>
+        <button type="button" class="fn-promo-text" data-intent="open">FileStar HD Player — fast local &amp; online video player for Android</button>
         <button type="button" class="fn-promo-close" id="dismissBannerBtn" aria-label="Dismiss">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M18 6 6 18" />
@@ -1495,7 +1523,7 @@
       </div>
 
       <div class="fn-bottom-actions">
-        <button type="button" class="fn-bottom-icon-btn" data-intent="save" aria-label="Save to FileNext" title="Save to FileNext">
+        <button type="button" class="fn-bottom-icon-btn" data-intent="save" aria-label="Save to FileStar" title="Save to FileStar">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1" />
             <path d="M2 13h10" />
@@ -1520,10 +1548,10 @@
       </div>
     </div>
 
-    <!-- Action Dialog (Open / Download / Save / Phone QR) -->
+    <!-- Action Dialog (Open / Download / Save) -->
     <dialog class="fn-dialog" id="actionDialog">
       <div class="fn-dialog-head">
-        <h3 class="fn-dialog-title" id="actionDialogTitle">Play in FileNext</h3>
+        <h3 class="fn-dialog-title" id="actionDialogTitle">Play in FileStar</h3>
         <button type="button" class="fn-dialog-close" data-close="actionDialog" aria-label="Close">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M18 6 6 18" />
@@ -1533,23 +1561,32 @@
       </div>
       <div class="fn-dialog-body">
         <p class="fn-dialog-desc" id="actionDialogDesc">
-          Shared files play in the FileNext app, with its player for almost any format. Tap below to open it in the app.
+          Shared files play in the FileStar app, with its player for almost any format. Tap below to open it in the app.
         </p>
 
-        <button type="button" class="btn-primary fn-dialog-primary" id="openInAppCta">
+        <a class="btn-primary fn-dialog-primary" id="openBtn" href="#">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
             <path d="M12 18h.01" />
           </svg>
-          Open in FileNext
-        </button>
+          Open in FileStar App
+        </a>
+
+        <a class="fn-dialog-secondary" id="dlBtn" href="" hidden>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 15V3" />
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <path d="m7 10 5 5 5-5" />
+          </svg>
+          Download FileStar APK
+        </a>
 
         <button type="button" class="fn-dialog-secondary" id="playStoreCta">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect width="14" height="20" x="5" y="2" rx="2" ry="2" />
             <path d="M12 18h.01" />
           </svg>
-          Get FileNext on Google Play
+          Get FileStar for Android
         </button>
 
         <ul class="fn-platforms" style="margin-top: 16px;">
@@ -1561,14 +1598,14 @@
             </button>
           </li>
           <li>
-            <button type="button" class="fn-platform-link" data-platform="Android app on Google Play">
+            <button type="button" class="fn-platform-link" data-platform="Android" data-android-cta="true">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
               <span class="fn-platform-name">Android</span>
               <span class="fn-platform-get">Get</span>
             </button>
           </li>
           <li>
-            <button type="button" class="fn-platform-link" data-platform="Mac app on the App Store">
+            <button type="button" class="fn-platform-link" data-platform="Mac app (Coming Soon)">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
               <span class="fn-platform-name">Mac</span>
               <span class="fn-platform-get">Get</span>
@@ -1629,223 +1666,382 @@
       </form>
     </dialog>
 
-    <!-- Login / Register Dialog -->
-    <dialog class="fn-dialog" id="authDialog">
-      <div class="fn-dialog-head">
-        <h3 class="fn-dialog-title" id="authTitle">Log in</h3>
-        <button type="button" class="fn-dialog-close" data-close="authDialog" aria-label="Close">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6 6 18" />
-            <path d="m6 6 12 12" />
-          </svg>
-        </button>
-      </div>
-      <form class="fn-dialog-body" id="authForm">
-        <p class="fn-dialog-desc" id="authSubtitle">Sign in to access your FileNext cloud drive.</p>
-        <div class="fn-field">
-          <label class="fn-label" for="authEmail">Email</label>
-          <input class="fn-input" type="email" id="authEmail" required placeholder="you@example.com" />
-        </div>
-        <div class="fn-field">
-          <label class="fn-label" for="authPassword">Password</label>
-          <input class="fn-input" type="password" id="authPassword" required placeholder="••••••••" />
-        </div>
-        <button type="submit" class="btn-primary fn-dialog-primary" id="authSubmitBtn">Log in</button>
-        <div class="fn-local-notice" style="justify-content: center;">
-          <button type="button" class="fn-local-link" id="toggleAuthMode">Create a free 1 TB account</button>
-        </div>
-      </form>
-    </dialog>
-
     <!-- Toast -->
     <div class="fn-toast" id="toast" role="status" aria-live="polite"></div>
   </div>
 
   <script>
-    const SHARE_URL = window.location.href;
-    const actionDialog = document.getElementById('actionDialog');
-    const actionDialogTitle = document.getElementById('actionDialogTitle');
-    const actionDialogDesc = document.getElementById('actionDialogDesc');
-    const reportDialog = document.getElementById('reportDialog');
-    const authDialog = document.getElementById('authDialog');
-    const authTitle = document.getElementById('authTitle');
-    const authSubtitle = document.getElementById('authSubtitle');
-    const authSubmitBtn = document.getElementById('authSubmitBtn');
-    const toggleAuthMode = document.getElementById('toggleAuthMode');
-    const toast = document.getElementById('toast');
-    const copyLinkBtn = document.getElementById('copyLinkBtn');
-    const copyText = document.getElementById('copyText');
-    const copyIcon = document.getElementById('copyIcon');
-    const promoBanner = document.getElementById('promoBanner');
-    const localVideoInput = document.getElementById('localVideoInput');
-    const localVideo = document.getElementById('localVideo');
-    const playOverlay = document.getElementById('playOverlay');
-    const fakeControls = document.getElementById('fakeControls');
-    const playerBadges = document.getElementById('playerBadges');
-    const fileTitle = document.getElementById('fileTitle');
-    const fileSizeText = document.getElementById('fileSizeText');
-    const badgeType = document.getElementById('badgeType');
-    const badgeSize = document.getElementById('badgeSize');
+    (function () {
+      /* === FileStar Backend Configuration === */
+      const SB_URL = "https://vihkvhqwmzgkoypmdhha.supabase.co/";
+      const SB_KEY = "sb_publishable_rxAi1HP3gcH-LoVGu_Xdmw_gaVuBCaB";
+      const APK_FALLBACK = "";
 
-    let toastTimer = null;
-    let isRegisterMode = false;
-
-    const intentCopy = {
-      open: {
-        title: 'Play in FileNext',
-        desc: 'Shared files play in the FileNext app, with its player for almost any format. Tap below to open it in the app.'
-      },
-      download: {
-        title: 'Download in FileNext',
-        desc: 'Shared files download in the FileNext app, where they open in its player and viewer. Tap below to open it in the app.'
-      },
-      save: {
-        title: 'Save in FileNext',
-        desc: 'Save this share to your own FileNext drive from the app — keep it forever, even if the owner turns the link off. Tap below to open it in the app.'
-      }
-    };
-
-    function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add('is-visible');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('is-visible'), 2200);
-    }
-
-    function openActionDialog(intent) {
-      const cfg = intentCopy[intent] || intentCopy.open;
-      actionDialogTitle.textContent = cfg.title;
-      actionDialogDesc.textContent = cfg.desc;
-      actionDialog.showModal();
-    }
-
-    function openAuthModal(register = false) {
-      isRegisterMode = register;
-      authTitle.textContent = register ? 'Join FileNext free' : 'Log in';
-      authSubtitle.textContent = register
-        ? 'Get 1 TB of free cloud storage and keep shared files forever.'
-        : 'Sign in to access your FileNext cloud drive.';
-      authSubmitBtn.textContent = register ? 'Create free account' : 'Log in';
-      toggleAuthMode.textContent = register ? 'Already have an account? Log in' : 'Create a free 1 TB account';
-      authDialog.showModal();
-    }
-
-    // Bind intent buttons
-    document.querySelectorAll('[data-intent]').forEach((el) => {
-      el.addEventListener('click', (e) => {
-        if (el.id === 'playerStage' && localVideo.classList.contains('is-active')) return;
-        e.preventDefault();
-        openActionDialog(el.dataset.intent);
-      });
-    });
-
-    // Close dialog buttons + backdrop click
-    document.querySelectorAll('[data-close]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById(btn.dataset.close)?.close();
-      });
-    });
-
-    [actionDialog, reportDialog, authDialog].forEach((dlg) => {
-      dlg.addEventListener('click', (e) => {
-        if (e.target === dlg) dlg.close();
-      });
-    });
-
-    // Header Login / Banner Join
-    document.getElementById('openLoginBtn').addEventListener('click', () => openAuthModal(false));
-    document.getElementById('promoJoinBtn').addEventListener('click', () => openAuthModal(true));
-    toggleAuthMode.addEventListener('click', () => openAuthModal(!isRegisterMode));
-
-    document.getElementById('authForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      authDialog.close();
-      showToast(isRegisterMode ? 'Demo account created (local only)' : 'Signed in (demo mode)');
-    });
-
-    // Report
-    document.getElementById('reportBtn').addEventListener('click', () => reportDialog.showModal());
-    document.getElementById('reportForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      reportDialog.close();
-      e.target.reset();
-      showToast('Report submitted. Thank you.');
-    });
-
-    // Copy link
-    copyLinkBtn.addEventListener('click', async () => {
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(SHARE_URL);
-        } else {
-          const tmp = document.createElement('textarea');
-          tmp.value = SHARE_URL;
-          document.body.appendChild(tmp);
-          tmp.select();
-          document.execCommand('copy');
-          tmp.remove();
+      /* === Helpers === */
+      const safe = (u) => {
+        try {
+          const p = new URL(u);
+          return p.protocol === "https:" || p.protocol === "http:" ? p.href : "";
+        } catch {
+          return "";
         }
-      } catch (_) {}
-      copyText.textContent = 'Copied';
-      copyIcon.innerHTML = '<path d="M20 6 9 17l-5-5" />';
-      showToast('Link copied');
-      setTimeout(() => {
-        copyText.textContent = 'Copy link';
-        copyIcon.innerHTML = '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />';
-      }, 1800);
-    });
+      };
 
-    // Dismiss promo banner
-    document.getElementById('dismissBannerBtn').addEventListener('click', () => {
-      promoBanner.classList.add('is-hidden');
-    });
+      const fmt = (s) => {
+        s = Number(s || 0);
+        if (!s) return "";
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = Math.floor(s % 60);
+        return h > 0
+          ? h + ":" + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0")
+          : m + ":" + String(r).padStart(2, "0");
+      };
 
-    // Platform links
-    document.querySelectorAll('[data-platform]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        showToast(btn.dataset.platform);
+      const $id = (i) => document.getElementById(i);
+
+      /* === Elements === */
+      const actionDialog = $id("actionDialog");
+      const actionDialogTitle = $id("actionDialogTitle");
+      const actionDialogDesc = $id("actionDialogDesc");
+      const reportDialog = $id("reportDialog");
+      const toast = $id("toast");
+
+      const titleEl = $id("title");
+      const descEl = $id("desc");
+      const metaExtra = $id("metaExtra");
+      const openBtn = $id("openBtn");
+      const dlBtn = $id("dlBtn");
+      const playStoreCta = $id("playStoreCta");
+
+      const thumbImg = $id("thumb");
+      const thumbBlurImg = $id("thumbBlurImg");
+      const ambientImg = $id("ambientImg");
+      const thumbPlaceholder = $id("thumbPlaceholder");
+      const thumbBlurFallback = $id("thumbBlurFallback");
+      const ambientFallback = $id("ambientFallback");
+
+      const durBadge = $id("dur");
+      const badgeType = $id("badgeType");
+      const controlTime = $id("controlTime");
+      const tapPill = $id("tapPill");
+
+      const copyBtn = $id("copyBtn");
+      const copyText = $id("copyText");
+      const copyIcon = $id("copyIcon");
+      const shareBtn = $id("shareBtn");
+      const promoBanner = $id("promoBanner");
+
+      const localVideoInput = $id("localVideoInput");
+      const localVideo = $id("localVideo");
+      const playOverlay = $id("playOverlay");
+      const fakeControls = $id("fakeControls");
+      const playerBadges = $id("playerBadges");
+
+      let toastTimer = null;
+      let deepLinkUrl = "";
+      let apkUrl = safe(APK_FALLBACK);
+      let isLinkValid = false;
+
+      const intentCopy = {
+        open: {
+          title: "Play in FileStar",
+          desc: "Shared files play in the FileStar app, with its player for almost any format. Tap below to open it in the app."
+        },
+        download: {
+          title: "Download in FileStar",
+          desc: "Shared files download in the FileStar app, where they open in its player and viewer. Tap below to open it in the app."
+        },
+        save: {
+          title: "Save in FileStar",
+          desc: "Save this share to your own FileStar library from the app — keep it ready anytime, even if the link changes."
+        }
+      };
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("is-visible");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
+      }
+
+      function applyApkState(url) {
+        apkUrl = safe(url);
+        if (apkUrl) {
+          dlBtn.href = apkUrl;
+          dlBtn.hidden = false;
+          playStoreCta.hidden = true;
+        } else {
+          dlBtn.hidden = true;
+          playStoreCta.hidden = false;
+        }
+      }
+
+      function setThumbnail(url) {
+        const th = safe(url);
+        if (!th) return;
+
+        const show = () => {
+          thumbImg.style.display = "block";
+          thumbBlurImg.style.display = "block";
+          ambientImg.style.display = "block";
+          thumbPlaceholder.style.display = "none";
+          thumbBlurFallback.style.display = "none";
+          ambientFallback.style.display = "none";
+        };
+
+        const hideOnError = () => {
+          thumbImg.style.display = "none";
+          thumbBlurImg.style.display = "none";
+          ambientImg.style.display = "none";
+          thumbPlaceholder.style.display = "flex";
+          thumbBlurFallback.style.display = "block";
+          ambientFallback.style.display = "block";
+        };
+
+        thumbImg.onload = show;
+        thumbImg.onerror = hideOnError;
+        thumbImg.src = th;
+        thumbBlurImg.src = th;
+        ambientImg.src = th;
+      }
+
+      function openActionDialog(intent) {
+        const cfg = intentCopy[intent] || intentCopy.open;
+        actionDialogTitle.textContent = cfg.title;
+        actionDialogDesc.textContent = isLinkValid
+          ? cfg.desc
+          : "Open a valid ?v=slug or /v/slug share link to launch it directly in the FileStar app.";
+        openBtn.hidden = !isLinkValid || !deepLinkUrl;
+        actionDialog.showModal();
+      }
+
+      /* === Bind UI Actions === */
+      document.querySelectorAll("[data-intent]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          if (el.id === "playerStage" && localVideo.classList.contains("is-active")) return;
+          e.preventDefault();
+          if (el.dataset.intent === "download" && apkUrl) {
+            window.location.href = apkUrl;
+            return;
+          }
+          openActionDialog(el.dataset.intent);
+        });
       });
-    });
 
-    document.getElementById('openInAppCta').addEventListener('click', () => {
-      actionDialog.close();
-      showToast('This is a UI clone — use "Load local video" to test playback.');
-    });
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          $id(btn.dataset.close)?.close();
+        });
+      });
 
-    document.getElementById('playStoreCta').addEventListener('click', () => {
-      showToast('Android app link (demo clone)');
-    });
+      [actionDialog, reportDialog].forEach((dlg) => {
+        dlg.addEventListener("click", (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+      });
 
-    // Optional local video playback tester
-    document.getElementById('pickLocalVideoBtn').addEventListener('click', () => {
-      localVideoInput.click();
-    });
+      openBtn.addEventListener("click", (e) => {
+        if (!isLinkValid || !deepLinkUrl) {
+          e.preventDefault();
+          showToast("Open a valid FileStar share link first.");
+        }
+      });
 
-    function formatBytes(bytes) {
-      if (!bytes) return '0 MB';
-      const mb = bytes / (1024 * 1024);
-      return mb >= 1024 ? (mb / 1024).toFixed(2) + ' GB' : Math.max(1, Math.round(mb)) + ' MB';
-    }
+      playStoreCta.addEventListener("click", () => {
+        if (apkUrl) {
+          window.location.href = apkUrl;
+        } else {
+          showToast("Add APK_FALLBACK URL in script to enable direct APK download.");
+        }
+      });
 
-    localVideoInput.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const url = URL.createObjectURL(file);
-      localVideo.src = url;
-      localVideo.classList.add('is-active');
-      playOverlay.style.display = 'none';
-      fakeControls.style.display = 'none';
-      playerBadges.style.display = 'none';
-      fileTitle.textContent = file.name;
-      const ext = (file.name.split('.').pop() || 'MP4').toUpperCase();
-      const sizeStr = formatBytes(file.size);
-      badgeType.textContent = ext;
-      badgeSize.textContent = sizeStr;
-      fileSizeText.textContent = sizeStr;
-      actionDialog.close();
-      localVideo.play().catch(() => {});
-      showToast('Playing local video');
-    });
+      /* Report */
+      $id("reportBtn").addEventListener("click", () => reportDialog.showModal());
+      $id("reportForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        reportDialog.close();
+        e.target.reset();
+        showToast("Report submitted. Thank you.");
+      });
+
+      /* Copy link */
+      async function copyShareLink() {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(location.href);
+          } else {
+            const tmp = document.createElement("textarea");
+            tmp.value = location.href;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand("copy");
+            tmp.remove();
+          }
+        } catch (_) {}
+        copyText.textContent = "Copied!";
+        copyIcon.innerHTML = '<path d="M20 6 9 17l-5-5" />';
+        showToast("Link copied");
+        setTimeout(() => {
+          copyText.textContent = "Copy link";
+          copyIcon.innerHTML =
+            '<rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />';
+        }, 1800);
+      }
+
+      copyBtn.addEventListener("click", copyShareLink);
+
+      /* Share */
+      shareBtn.addEventListener("click", () => {
+        if (navigator.share) {
+          navigator
+            .share({ title: titleEl.textContent, url: location.href })
+            .catch(() => {});
+        } else {
+          copyShareLink();
+        }
+      });
+
+      /* Dismiss promo banner */
+      $id("dismissBannerBtn").addEventListener("click", () => {
+        promoBanner.classList.add("is-hidden");
+      });
+
+      /* Platform links */
+      document.querySelectorAll("[data-platform]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.androidCta && apkUrl) {
+            window.location.href = apkUrl;
+          } else {
+            showToast(btn.dataset.platform);
+          }
+        });
+      });
+
+      /* Optional local video playback tester */
+      $id("pickLocalVideoBtn").addEventListener("click", () => {
+        localVideoInput.click();
+      });
+
+      function formatBytes(bytes) {
+        if (!bytes) return "0 MB";
+        const mb = bytes / (1024 * 1024);
+        return mb >= 1024 ? (mb / 1024).toFixed(2) + " GB" : Math.max(1, Math.round(mb)) + " MB";
+      }
+
+      localVideoInput.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        localVideo.src = url;
+        localVideo.classList.add("is-active");
+        playOverlay.style.display = "none";
+        fakeControls.style.display = "none";
+        playerBadges.style.display = "none";
+        titleEl.textContent = file.name;
+        const ext = (file.name.split(".").pop() || "MP4").toUpperCase();
+        const sizeStr = formatBytes(file.size);
+        badgeType.textContent = ext;
+        durBadge.textContent = sizeStr;
+        durBadge.hidden = false;
+        metaExtra.textContent = " · " + sizeStr;
+        actionDialog.close();
+        localVideo.play().catch(() => {});
+        showToast("Playing local video");
+      });
+
+      /* === Initialize FileStar Backend === */
+      applyApkState(APK_FALLBACK);
+
+      const params = new URLSearchParams(location.search);
+      const parts = location.pathname.split("/").filter(Boolean);
+      const vIdx = parts.indexOf("v");
+      const slug = params.get("v") || (vIdx >= 0 ? parts[vIdx + 1] : "") || "";
+
+      if (!slug || !/^[A-Za-z0-9_-]{3,64}$/.test(slug)) {
+        titleEl.textContent = "Ready to share videos";
+        descEl.textContent =
+          "Open a valid ?v=slug or /v/slug link to preview and launch a video in FileStar.";
+        openBtn.hidden = true;
+        return;
+      }
+
+      deepLinkUrl = "filestar://v/" + encodeURIComponent(slug);
+      openBtn.href = deepLinkUrl;
+      isLinkValid = true;
+      openBtn.hidden = false;
+
+      if (!SB_URL || !SB_KEY) {
+        titleEl.textContent = "Shared FileStar Video";
+        descEl.textContent =
+          "Connect your Supabase URL and public anon key to load live video metadata.";
+        return;
+      }
+
+      const headers = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY };
+      const baseUrl = SB_URL.replace(/\/$/, "");
+
+      fetch(
+        baseUrl +
+          "/rest/v1/share_links?select=slug,is_active,expires_at,custom_message,apk_download_url,videos(title,description,thumbnail_url,duration_seconds,status)&slug=eq." +
+          encodeURIComponent(slug) +
+          "&limit=1",
+        { headers }
+      )
+        .then((r) => r.json())
+        .then((rows) => {
+          const l = rows && rows[0];
+          if (
+            !l ||
+            !l.is_active ||
+            (l.expires_at && Date.parse(l.expires_at) < Date.now()) ||
+            !l.videos ||
+            l.videos.status !== "published"
+          ) {
+            isLinkValid = false;
+            openBtn.hidden = true;
+            titleEl.textContent = "Link expired or unavailable";
+            descEl.textContent =
+              "This share link has been disabled, expired, or removed.";
+            tapPill.textContent = "Link expired or unavailable";
+            metaExtra.textContent = " · Link unavailable";
+            return;
+          }
+
+          const v = l.videos;
+          document.title = v.title + " — FileStar";
+          titleEl.textContent = v.title;
+          descEl.textContent =
+            l.custom_message || v.description || "Tap below to watch in FileStar.";
+
+          setThumbnail(v.thumbnail_url);
+
+          const d = fmt(v.duration_seconds);
+          if (d) {
+            durBadge.textContent = d;
+            durBadge.hidden = false;
+            controlTime.textContent = "0:00 / " + d;
+            metaExtra.textContent = " · " + d;
+          } else {
+            metaExtra.textContent = " · HD Stream";
+          }
+
+          applyApkState(l.apk_download_url || APK_FALLBACK);
+          tapPill.textContent = "Tap to play in the FileStar app";
+
+          fetch(baseUrl + "/rest/v1/rpc/record_share_event", {
+            method: "POST",
+            headers: Object.assign({ "Content-Type": "application/json" }, headers),
+            body: JSON.stringify({ p_slug: slug, p_event: "open" })
+          }).catch(() => {});
+        })
+        .catch(() => {
+          titleEl.textContent = "Network error";
+          descEl.textContent =
+            "Could not load video details right now. You can still try opening it in FileStar.";
+          metaExtra.textContent = " · Offline";
+        });
+    })();
   </script>
 </body>
 </html>
