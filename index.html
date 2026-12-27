@@ -720,6 +720,11 @@
       background: var(--hover);
     }
 
+    .fn-platform-link.is-current-device {
+      box-shadow: inset 0 0 0 1px rgba(255, 87, 8, 0.58);
+      background: rgba(255, 87, 8, 0.1);
+    }
+
     .fn-platform-link svg {
       width: 16px;
       height: 16px;
@@ -1102,7 +1107,51 @@
       white-space: nowrap;
     }
 
-    /* Responsive Breakpoints */
+    /* Safe-area horizontal padding for notched / curved phones in landscape */
+    .fn-header-inner {
+      padding-left: max(12px, env(safe-area-inset-left));
+      padding-right: max(12px, env(safe-area-inset-right));
+    }
+
+    .fn-bottom-bar {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+
+    /* Responsive Breakpoints (auto-fit 320px phones -> tablets -> desktops) */
+    @media (max-width: 360px) {
+      .fn-brand {
+        font-size: 15px;
+      }
+
+      .fn-title {
+        font-size: 14px;
+      }
+
+      .fn-play-circle {
+        width: 62px;
+        height: 62px;
+      }
+
+      .fn-play-circle svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .fn-tap-pill {
+        font-size: 11px;
+        padding: 4px 10px;
+      }
+
+      .fn-platforms {
+        grid-template-columns: 1fr;
+      }
+
+      .fn-bottom-watch {
+        font-size: 14px;
+      }
+    }
+
     @media (min-width: 640px) {
       .fn-play-circle {
         width: 96px;
@@ -1122,6 +1171,43 @@
     @media (min-width: 768px) {
       .fn-secure-pill {
         display: inline-flex;
+      }
+    }
+
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .fn-layout {
+        max-width: 760px;
+        padding: 18px 18px 0;
+      }
+
+      .fn-player-btn {
+        border-radius: 16px;
+        box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85), inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+      }
+
+      .fn-meta,
+      .fn-aside {
+        padding-left: 0;
+        padding-right: 0;
+      }
+    }
+
+    /* Compact mobile landscape screens */
+    @media (max-height: 500px) and (orientation: landscape) {
+      .fn-header-inner {
+        height: 48px;
+      }
+
+      .fn-player-btn {
+        max-height: 70dvh;
+      }
+
+      .fn-promo-banner {
+        display: none;
+      }
+
+      .fn-main {
+        padding-bottom: 84px;
       }
     }
 
@@ -1242,10 +1328,203 @@
         bottom: 28px;
       }
     }
+
+    /* === Strict Link Gate / Error Screen === */
+    .fn-gate {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px max(16px, env(safe-area-inset-left)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right));
+      background:
+        radial-gradient(55% 42% at 50% 0%, rgba(255, 87, 8, 0.14), transparent 70%),
+        radial-gradient(45% 40% at 50% 100%, rgba(176, 17, 71, 0.1), transparent 70%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    .fn-gate-card {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 24px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(19, 21, 27, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      padding: 32px 24px 26px;
+      text-align: center;
+      box-shadow: 0 30px 80px -28px rgba(0, 0, 0, 0.9);
+      animation: fn-pop 0.22s ease-out;
+    }
+
+    .fn-gate-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: 24px;
+    }
+
+    .fn-gate-brand svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .fn-gate-icon-wrap {
+      margin: 0 auto 18px;
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 87, 8, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(255, 87, 8, 0.32), 0 16px 40px -16px rgba(255, 87, 8, 0.65);
+      color: #ff8a3d;
+    }
+
+    .fn-gate-icon-wrap.is-error {
+      background: rgba(248, 113, 113, 0.12);
+      box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.34), 0 16px 40px -16px rgba(248, 113, 113, 0.45);
+      color: var(--danger);
+    }
+
+    .fn-gate-icon-wrap svg {
+      width: 30px;
+      height: 30px;
+      display: none;
+    }
+
+    .fn-gate-icon-wrap svg.is-shown {
+      display: block;
+    }
+
+    .fn-gate-spinner {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2.5px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--accent);
+      animation: fn-spin 0.8s linear infinite;
+    }
+
+    @keyframes fn-spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .fn-gate-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: #fff;
+    }
+
+    .fn-gate-desc {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .fn-gate-code {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .fn-gate-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .fn-gate-actions .btn-primary,
+    .fn-gate-actions .btn-pill {
+      height: 42px;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .fn-gate-foot {
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: var(--muted);
+      opacity: 0.7;
+    }
   </style>
 </head>
 <body>
-  <div class="fn-app">
+  <!-- Strict Link Gate (Shown whenever link is checking / missing / invalid / expired) -->
+  <section class="fn-gate" id="gateScreen" aria-live="polite">
+    <div class="fn-gate-card">
+      <div class="fn-gate-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="fg-back" x1="88" y1="88" x2="424" y2="416" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFAE42" />
+              <stop offset="48%" stop-color="#FF4C29" />
+              <stop offset="100%" stop-color="#BA144B" />
+            </linearGradient>
+            <linearGradient id="fg-front" x1="92" y1="168" x2="422" y2="418" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFC665" />
+              <stop offset="30%" stop-color="#FF652F" />
+              <stop offset="74%" stop-color="#F1294B" />
+              <stop offset="100%" stop-color="#B01147" />
+            </linearGradient>
+            <linearGradient id="fg-layer" x1="215" y1="132" x2="215" y2="216" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#FFE0CC" />
+            </linearGradient>
+            <linearGradient id="fg-play" x1="218" y1="226" x2="334" y2="352" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#FFF0E6" />
+            </linearGradient>
+          </defs>
+          <path d="M110 182C110 130 151 94 202 94C236 94 265 112 280 138C288 151 301 156 316 156H368C406 156 432 184 432 222V338C432 384 396 416 350 416H162C116 416 80 384 80 338V232C80 205 94 188 110 182Z" fill="url(#fg-back)" />
+          <path d="M126 196C126 158 156 132 194 132H224C254 132 278 153 283 182V212H126Z" fill="url(#fg-layer)" />
+          <path d="M80 232C80 202 104 180 134 180H246C262 180 274 174 287 169C300 164 314 166 328 166H378C408 166 432 190 432 220L420 342C416 385 381 416 338 416H174C131 416 96 385 92 342Z" fill="url(#fg-front)" />
+          <path d="M219 243C219 229 234.4 220.5 246.3 227.8L329.8 279.1C341.1 286.1 341.1 302.5 329.8 309.5L246.3 360.8C234.4 368.1 219 359.6 219 345.6Z" fill="url(#fg-play)" />
+        </svg>
+        <span>FileStar</span>
+      </div>
+
+      <div class="fn-gate-icon-wrap" id="gateIconWrap">
+        <div class="fn-gate-spinner" id="gateSpinner"></div>
+        <svg id="gateErrorIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 17H7A5 5 0 0 1 7 7" />
+          <path d="M15 7h2a5 5 0 0 1 4 8" />
+          <line x1="8" x2="12" y1="12" y2="12" />
+          <line x1="2" x2="22" y1="2" y2="22" />
+        </svg>
+      </div>
+
+      <h1 class="fn-gate-title" id="gateTitle">Verifying link…</h1>
+      <p class="fn-gate-desc" id="gateDesc">Please wait while we validate your FileStar share link.</p>
+      <div class="fn-gate-code" id="gateCode" hidden>?v=xxxxxxxxxx</div>
+
+      <div class="fn-gate-actions" id="gateActions" hidden>
+        <a class="btn-primary" id="gateOpenBtn" href="#" hidden>Open in FileStar App</a>
+        <button type="button" class="btn-pill" id="gateRetryBtn">Reload page</button>
+      </div>
+    </div>
+    <p class="fn-gate-foot">Protected share page · Valid admin link required</p>
+  </section>
+
+  <div class="fn-app" id="videoPage" hidden>
     <!-- Sticky Header (no Login button) -->
     <header class="fn-header">
       <div class="fn-header-inner">
@@ -1484,18 +1763,18 @@
                     <line x1="12" x2="12" y1="17" y2="21" />
                   </svg>
                   <span class="fn-platform-name">Mac</span>
-                  <span class="fn-platform-get">Get</span>
+                  <span class="fn-platform-soon">Soon</span>
                 </button>
               </li>
               <li>
-                <button type="button" class="fn-platform-link" data-platform="Windows installer (x64)">
+                <button type="button" class="fn-platform-link" data-platform="Windows app (Coming Soon)">
                   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect width="20" height="14" x="2" y="3" rx="2" />
                     <line x1="8" x2="16" y1="21" y2="21" />
                     <line x1="12" x2="12" y1="17" y2="21" />
                   </svg>
                   <span class="fn-platform-name">Windows</span>
-                  <span class="fn-platform-get">Get</span>
+                  <span class="fn-platform-soon">Soon</span>
                 </button>
               </li>
             </ul>
@@ -1608,14 +1887,14 @@
             <button type="button" class="fn-platform-link" data-platform="Mac app (Coming Soon)">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
               <span class="fn-platform-name">Mac</span>
-              <span class="fn-platform-get">Get</span>
+              <span class="fn-platform-soon">Soon</span>
             </button>
           </li>
           <li>
-            <button type="button" class="fn-platform-link" data-platform="Windows installer (x64)">
+            <button type="button" class="fn-platform-link" data-platform="Windows app (Coming Soon)">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
               <span class="fn-platform-name">Windows</span>
-              <span class="fn-platform-get">Get</span>
+              <span class="fn-platform-soon">Soon</span>
             </button>
           </li>
         </ul>
@@ -1739,9 +2018,68 @@
       const playerBadges = $id("playerBadges");
 
       let toastTimer = null;
+      let launchTimer = null;
+      let launchCleanup = null;
       let deepLinkUrl = "";
       let apkUrl = safe(APK_FALLBACK);
       let isLinkValid = false;
+
+      /* === Auto Device Detection & Customization === */
+      function detectDevice() {
+        const ua = navigator.userAgent || "";
+        const isIPadOS =
+          navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+        if (/Android/i.test(ua)) {
+          const isInApp =
+            /Telegram|FBAN|FBAV|Instagram|WhatsApp|Line|Snapchat|MicroMessenger|TikTok|Bytedance|; wv\)/i.test(
+              ua
+            );
+          return isInApp ? "android-inapp" : "android";
+        }
+        if (/iPhone|iPad|iPod/i.test(ua) || isIPadOS) return "ios";
+        if (/Macintosh|Mac OS X/i.test(ua)) return "mac";
+        if (/Windows/i.test(ua)) return "windows";
+        return "other";
+      }
+
+      const device = detectDevice();
+      document.documentElement.dataset.device = device;
+      const isAndroid = device === "android" || device === "android-inapp";
+
+      function applyDeviceCustomization() {
+        // Highlight current device tile inside "Get the FileStar app" grids
+        const matchKey = isAndroid ? "Android" : device === "ios" ? "iPhone" : device === "mac" ? "Mac" : device === "windows" ? "Windows" : "";
+        if (matchKey) {
+          document.querySelectorAll(".fn-platform-link").forEach((btn) => {
+            const label = btn.dataset.platform || "";
+            if (label.indexOf(matchKey) !== -1) {
+              btn.classList.add("is-current-device");
+            }
+          });
+        }
+
+        // Tailor mobile promo strip message gently per device
+        const promoTextBtn = document.querySelector(".fn-promo-text");
+        if (promoTextBtn) {
+          if (device === "ios") {
+            promoTextBtn.textContent = "FileStar for iPhone & iPad is coming soon — open on Android to watch now";
+          } else if (device === "android-inapp") {
+            promoTextBtn.textContent = "For instant play, open in Chrome or the FileStar Android app";
+          } else {
+            promoTextBtn.textContent = "FileStar HD Player — fast local & online video player for Android";
+          }
+        }
+
+        // Subtle label adjustment on play pill for desktop vs iOS vs Android
+        if (!isAndroid) {
+          tapPill.textContent =
+            device === "ios"
+              ? "Coming soon on iPhone & iPad"
+              : "Open on Android in FileStar app";
+        }
+      }
+
+      applyDeviceCustomization();
 
       const intentCopy = {
         open: {
@@ -1806,7 +2144,30 @@
         ambientImg.src = th;
       }
 
+      function setModalEmphasis(downloadFirst) {
+        if (downloadFirst) {
+          dlBtn.className = "btn-primary fn-dialog-primary";
+          playStoreCta.className = "btn-primary fn-dialog-primary";
+          openBtn.className = "fn-dialog-secondary";
+          // Place download CTA before openBtn visually inside dialog body
+          const parent = openBtn.parentElement;
+          if (parent && dlBtn.nextElementSibling !== openBtn) {
+            parent.insertBefore(dlBtn, openBtn);
+            parent.insertBefore(playStoreCta, openBtn);
+          }
+        } else {
+          openBtn.className = "btn-primary fn-dialog-primary";
+          dlBtn.className = "fn-dialog-secondary";
+          playStoreCta.className = "fn-dialog-secondary";
+          const parent = openBtn.parentElement;
+          if (parent && openBtn.nextElementSibling !== dlBtn) {
+            parent.insertBefore(openBtn, dlBtn);
+          }
+        }
+      }
+
       function openActionDialog(intent) {
+        setModalEmphasis(false);
         const cfg = intentCopy[intent] || intentCopy.open;
         actionDialogTitle.textContent = cfg.title;
         actionDialogDesc.textContent = isLinkValid
@@ -1816,16 +2177,113 @@
         actionDialog.showModal();
       }
 
+      function openDownloadPrompt(intent) {
+        setModalEmphasis(isAndroid);
+        if (device === "ios") {
+          actionDialogTitle.textContent = "FileStar for iPhone & iPad";
+          actionDialogDesc.textContent =
+            "FileStar for iPhone & iPad is coming soon. Share or open this link on an Android phone to play this video now.";
+        } else if (device === "mac" || device === "windows" || device === "other") {
+          actionDialogTitle.textContent = "Open on your Android phone";
+          actionDialogDesc.textContent =
+            "FileStar plays shared videos in the Android app. Open this link on an Android phone — or download the APK below.";
+        } else {
+          actionDialogTitle.textContent =
+            intent === "save" ? "Install FileStar to save" : "Download FileStar app";
+          actionDialogDesc.textContent = apkUrl
+            ? "FileStar app was not detected on your device. Download and install the APK to play this video directly in the app."
+            : "FileStar app was not detected on your device. Install the FileStar app to play this video directly.";
+          if (device === "android-inapp") {
+            actionDialogDesc.textContent +=
+              " Still nothing? Tap ⋮ menu › Open in browser (Chrome) and try again.";
+          }
+        }
+        openBtn.hidden = !isLinkValid || !deepLinkUrl;
+        if (!actionDialog.open) {
+          actionDialog.showModal();
+        }
+      }
+
+      function cancelPendingLaunch() {
+        if (launchTimer) {
+          clearTimeout(launchTimer);
+          launchTimer = null;
+        }
+        if (launchCleanup) {
+          launchCleanup();
+          launchCleanup = null;
+        }
+      }
+
+      /* Smart Deep-Link Launcher:
+         - If FileStar app IS installed: OS switches directly to app (fires visibilitychange/pagehide/blur) -> cancels download prompt!
+         - If app is NOT installed: page stays visible after timeout -> prompts user to download APK. */
+      function launchAppOrPromptDownload(intent) {
+        cancelPendingLaunch();
+
+        if (!isLinkValid || !deepLinkUrl) {
+          openActionDialog(intent);
+          return;
+        }
+
+        // On non-Android devices (iPhone/iPad/Mac/Windows), show customized guidance right away
+        if (!isAndroid) {
+          openDownloadPrompt(intent);
+          return;
+        }
+
+        let appOpened = false;
+
+        const onLeavePage = () => {
+          appOpened = true;
+          cancelPendingLaunch();
+        };
+
+        const onVisibility = () => {
+          if (document.hidden || document.visibilityState === "hidden") {
+            onLeavePage();
+          }
+        };
+
+        document.addEventListener("visibilitychange", onVisibility);
+        window.addEventListener("pagehide", onLeavePage);
+        window.addEventListener("blur", onLeavePage);
+
+        launchCleanup = () => {
+          document.removeEventListener("visibilitychange", onVisibility);
+          window.removeEventListener("pagehide", onLeavePage);
+          window.removeEventListener("blur", onLeavePage);
+        };
+
+        showToast("Opening FileStar…");
+
+        // Attempt direct launch in the installed FileStar app (no download popup first)
+        window.location.href = deepLinkUrl;
+
+        // Only prompt download if browser stayed on this page (app likely not installed)
+        launchTimer = setTimeout(() => {
+          cancelPendingLaunch();
+          if (!appOpened && document.visibilityState === "visible") {
+            openDownloadPrompt(intent);
+          }
+        }, 1800);
+      }
+
       /* === Bind UI Actions === */
       document.querySelectorAll("[data-intent]").forEach((el) => {
         el.addEventListener("click", (e) => {
           if (el.id === "playerStage" && localVideo.classList.contains("is-active")) return;
           e.preventDefault();
-          if (el.dataset.intent === "download" && apkUrl) {
-            window.location.href = apkUrl;
+          const intent = el.dataset.intent;
+          if (intent === "download") {
+            if (apkUrl) {
+              window.location.href = apkUrl;
+            } else {
+              openDownloadPrompt("download");
+            }
             return;
           }
-          openActionDialog(el.dataset.intent);
+          launchAppOrPromptDownload(intent);
         });
       });
 
@@ -1950,31 +2408,72 @@
         showToast("Playing local video");
       });
 
-      /* === Initialize FileStar Backend === */
+      /* === Initialize FileStar Backend (Strict Valid-Link Gate) === */
+      const gateScreen = $id("gateScreen");
+      const videoPage = $id("videoPage");
+      const gateIconWrap = $id("gateIconWrap");
+      const gateSpinner = $id("gateSpinner");
+      const gateErrorIcon = $id("gateErrorIcon");
+      const gateTitle = $id("gateTitle");
+      const gateDesc = $id("gateDesc");
+      const gateCode = $id("gateCode");
+      const gateActions = $id("gateActions");
+      const gateOpenBtn = $id("gateOpenBtn");
+      const gateRetryBtn = $id("gateRetryBtn");
+
+      gateRetryBtn.addEventListener("click", () => location.reload());
+
+      function showGateError(heading, message, options) {
+        const opts = options || {};
+        videoPage.hidden = true;
+        gateScreen.hidden = false;
+        gateSpinner.hidden = true;
+        gateErrorIcon.classList.add("is-shown");
+        gateIconWrap.classList.add("is-error");
+        gateTitle.textContent = heading;
+        gateDesc.textContent = message;
+        document.title = heading + " — FileStar";
+        gateCode.hidden = !opts.showFormat;
+        gateActions.hidden = false;
+        if (opts.openHref) {
+          gateOpenBtn.href = opts.openHref;
+          gateOpenBtn.hidden = false;
+        } else {
+          gateOpenBtn.hidden = true;
+        }
+        gateRetryBtn.textContent = opts.retryLabel || "Reload page";
+      }
+
+      function revealVideoPage() {
+        gateScreen.hidden = true;
+        videoPage.hidden = false;
+      }
+
       applyApkState(APK_FALLBACK);
 
       const params = new URLSearchParams(location.search);
       const parts = location.pathname.split("/").filter(Boolean);
       const vIdx = parts.indexOf("v");
-      const slug = params.get("v") || (vIdx >= 0 ? parts[vIdx + 1] : "") || "";
+      const slug = (params.get("v") || (vIdx >= 0 ? parts[vIdx + 1] : "") || "").trim();
 
+      /* Block access strictly when no admin-generated valid slug is present */
       if (!slug || !/^[A-Za-z0-9_-]{3,64}$/.test(slug)) {
-        titleEl.textContent = "Ready to share videos";
-        descEl.textContent =
-          "Open a valid ?v=slug or /v/slug link to preview and launch a video in FileStar.";
-        openBtn.hidden = true;
+        showGateError(
+          "No Valid Link",
+          "This page only opens with an original link generated by the admin. Please open a valid FileStar share link to continue.",
+          { showFormat: true, retryLabel: "Check again" }
+        );
         return;
       }
 
       deepLinkUrl = "filestar://v/" + encodeURIComponent(slug);
       openBtn.href = deepLinkUrl;
-      isLinkValid = true;
-      openBtn.hidden = false;
 
       if (!SB_URL || !SB_KEY) {
-        titleEl.textContent = "Shared FileStar Video";
-        descEl.textContent =
-          "Connect your Supabase URL and public anon key to load live video metadata.";
+        showGateError(
+          "Configuration Required",
+          "Supabase URL and public key are missing. Please connect the backend to verify share links."
+        );
         return;
       }
 
@@ -1988,7 +2487,10 @@
           "&limit=1",
         { headers }
       )
-        .then((r) => r.json())
+        .then((r) => {
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          return r.json();
+        })
         .then((rows) => {
           const l = rows && rows[0];
           if (
@@ -2000,13 +2502,16 @@
           ) {
             isLinkValid = false;
             openBtn.hidden = true;
-            titleEl.textContent = "Link expired or unavailable";
-            descEl.textContent =
-              "This share link has been disabled, expired, or removed.";
-            tapPill.textContent = "Link expired or unavailable";
-            metaExtra.textContent = " · Link unavailable";
+            showGateError(
+              "Link Expired or Unavailable",
+              "This share link is invalid, disabled, expired, or has been removed by the admin. Please request a fresh link."
+            );
             return;
           }
+
+          /* Valid admin-generated link confirmed -> populate & reveal landing page */
+          isLinkValid = true;
+          openBtn.hidden = false;
 
           const v = l.videos;
           document.title = v.title + " — FileStar";
@@ -2027,7 +2532,13 @@
           }
 
           applyApkState(l.apk_download_url || APK_FALLBACK);
-          tapPill.textContent = "Tap to play in the FileStar app";
+          tapPill.textContent = isAndroid
+            ? "Tap to play in the FileStar app"
+            : device === "ios"
+            ? "Coming soon on iPhone & iPad"
+            : "Open on Android in FileStar app";
+
+          revealVideoPage();
 
           fetch(baseUrl + "/rest/v1/rpc/record_share_event", {
             method: "POST",
@@ -2036,10 +2547,11 @@
           }).catch(() => {});
         })
         .catch(() => {
-          titleEl.textContent = "Network error";
-          descEl.textContent =
-            "Could not load video details right now. You can still try opening it in FileStar.";
-          metaExtra.textContent = " · Offline";
+          showGateError(
+            "Unable to Verify Link",
+            "Could not load video details right now. Check your internet connection and try again — or open directly in FileStar.",
+            { openHref: deepLinkUrl, retryLabel: "Retry" }
+          );
         });
     })();
   </script>
